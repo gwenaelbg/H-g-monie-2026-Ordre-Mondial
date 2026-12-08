@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "DeveloperExportLog": {
+      "title": "DeveloperExportLog",
+      "description": "Immutable audit record written when the verified developer exports the complete game archive.",
+      "type": "object",
+      "properties": {
+        "developerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the verified developer who triggered the export.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "filename": {
+          "type": "string",
+          "description": "Exported ZIP archive filename.",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9._\\-]+\\.zip$"
+        },
+        "fileCount": {
+          "type": "integer",
+          "description": "Total number of allowlisted project files packaged in the archive."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Compressed archive size in bytes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the export."
+        }
+      },
+      "required": [
+        "developerUid",
+        "filename",
+        "fileCount",
+        "sizeBytes",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/developerExports/{exportId}": {
+      "schema": {
+        "$ref": "#/entities/DeveloperExportLog"
+      },
+      "description": "Developer-only immutable audit log of full game archive exports."
+    }
+  }
+}

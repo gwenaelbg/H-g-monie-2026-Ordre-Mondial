@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isVerifiedDeveloper() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'haruaiko98@gmail.com';
+    }
+
+    function isValidDeveloperExportLog(data) {
+      return data.keys().hasAll(['developerUid', 'filename', 'fileCount', 'sizeBytes', 'createdAt'])
+        && data.keys().hasOnly(['developerUid', 'filename', 'fileCount', 'sizeBytes', 'createdAt'])
+        && data.developerUid is string
+        && data.developerUid.size() >= 1
+        && data.developerUid.size() <= 128
+        && data.developerUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.developerUid == request.auth.uid
+        && data.filename is string
+        && data.filename.size() >= 5
+        && data.filename.size() <= 120
+        && data.filename.matches('^[a-zA-Z0-9._\\-]+\\.zip$')
+        && data.fileCount is int
+        && data.fileCount >= 0
+        && data.fileCount <= 100000
+        && data.sizeBytes is int
+        && data.sizeBytes >= 0
+        && data.sizeBytes <= 500000000
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    match /developerExports/{exportId} {
+      allow get: if isSignedIn() && isValidId(exportId) && isVerifiedDeveloper();
+      allow list: if isSignedIn() && isVerifiedDeveloper() && resource.data.developerUid == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(exportId)
+        && isValidDeveloperExportLog(incoming())
+        && isVerifiedDeveloper();
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

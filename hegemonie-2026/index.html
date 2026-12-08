@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://accounts.google.com https://*.firebaseapp.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com;"
+    />
+    <meta name="theme-color" content="#070A14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Hégémonie" />
+    <title>Hégémonie 2026 : Ordre Mondial</title>
+    <meta name="description" content="Dirigez l'une des 249 nations sur un atlas mondial HD face à 248 IA autonomes : diplomatie, détroits stratégiques, DEFCON, économie et course à l'espace." />
+    <meta name="application-name" content="Hégémonie 2026 : Ordre Mondial" />
+    <meta property="og:title" content="Hégémonie 2026 : Ordre Mondial" />
+    <meta property="og:site_name" content="Hégémonie 2026 : Ordre Mondial" />
+    <meta property="og:description" content="Dirigez l'une des 249 nations sur un atlas mondial HD face à 248 IA autonomes : diplomatie, détroits stratégiques, DEFCON, économie et course à l'espace." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Hégémonie 2026 : Ordre Mondial – Vue orbitale de la Terre et routes maritimes stratégiques" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hégémonie 2026 : Ordre Mondial" />
+    <meta name="twitter:description" content="Dirigez l'une des 249 nations sur un atlas mondial HD face à 248 IA autonomes : diplomatie, détroits stratégiques, DEFCON, économie et course à l'espace." />
+    <meta name="twitter:image" content="/og-card.jpg" />
+    <meta name="twitter:image:alt" content="Hégémonie 2026 : Ordre Mondial – Grande stratégie géopolitique sur atlas mondial" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "name": "Hégémonie 2026 : Ordre Mondial",
+        "description": "Dirigez l'une des 249 nations sur un atlas mondial HD face à 248 IA autonomes : diplomatie, détroits stratégiques, DEFCON, économie et course à l'espace.",
+        "applicationCategory": "GameApplication",
+        "genre": ["Grand Strategy", "Geopolitical Simulation", "Turn-Based Strategy"],
+        "operatingSystem": "All",
+        "inLanguage": "fr",
+        "playMode": "SinglePlayer",
+        "author": {
+          "@type": "Person",
+          "name": "Gwenaël David"
+        },
+        "image": "/og-card.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/atlas/countries-110m.json" as="fetch" crossorigin="anonymous" />
+    <style>html,body{margin:0;background:#070A14;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}</style>
+    <script>
+      (function () {
+        try {
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var slow = !!(c && (c.saveData || /^(slow-2g|2g|3g)$/i.test(c.effectiveType || '') || (typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 2.2)));
+          if (slow || navigator.onLine === false) return;
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
+          link.media = 'print';
+          link.onload = function () { link.media = 'all'; };
+          document.head.appendChild(link);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#070A14;color:#F8FAFC;text-align:center;">
+        <div style="max-width:480px;border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:24px;background:#0F172A;">
+          <h1 style="margin:0 0 10px;font-size:20px;">Hégémonie 2026 : Ordre Mondial</h1>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#CBD5E1;">
+            JavaScript est requis pour lancer le moteur cartographique Equal Earth, les 248 IA autonomes et la simulation géopolitique. Activez JavaScript dans votre navigateur puis rechargez la page.
+          </p>
+        </div>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

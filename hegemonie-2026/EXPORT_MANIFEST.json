@@ -1,0 +1,12 @@
+{
+  "project": "Hégémonie 2026 : Ordre Mondial",
+  "exportedAt": "2026-12-08T06:00:06.518Z",
+  "fileCount": 82,
+  "excluded": [
+    "node_modules",
+    "dist",
+    ".git",
+    ".aistudio",
+    ".env*"
+  ]
+}
